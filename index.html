@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBD3DE">
+  <title>Happy Birthday, my pretty boy!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- floating hearts + sparkles (drawn by main.js) -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main id="game">
+
+    <!-- ================= PAGE 1: HAPPY BIRTHDAY ================= -->
+    <section class="scene active" id="scene1" aria-label="Chapter 1: Happy Birthday">
+
+      <div class="lace" aria-hidden="true"></div>
+
+      <header class="top">
+        <p class="date">26 December</p>
+        <h1 class="title">Happy Birthday<br>my pretty boy!!!</h1>
+      </header>
+
+      <div class="stage">
+
+        <div class="duo">
+          <img class="char abhay" src="abhay.png" alt="Abhay">
+
+          <svg class="link" viewBox="0 0 120 90" aria-hidden="true">
+            <path class="heart" d="M60 70 C28 46 38 18 60 33 C82 18 92 46 60 70 Z"/>
+          </svg>
+
+          <img class="char her" src="her.png" alt="Me">
+        </div>
+
+        <!-- the envelope: tap it to open -->
+        <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-label="Open the envelope">
+          <span class="env-back"></span>
+
+          <span class="letter">
+            <span class="letter-heart">&hearts;</span>
+            <span class="letter-text">press PLAY<br>to see it</span>
+          </span>
+
+          <span class="env-front"></span>
+
+          <span class="label">
+            for your birthday i decided to present a cute memory of us
+          </span>
+
+          <span class="flap-wrap">
+            <span class="flap flap-out"></span>
+            <span class="flap flap-in"></span>
+          </span>
+
+          <span class="seal">&hearts;</span>
+        </button>
+
+      </div>
+
+      <button class="play" id="play" type="button">
+        <svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0 L10 6 L0 12 Z"/></svg>
+        PLAY
+      </button>
+    </section>
+
+    <!-- ================= PAGE 2: METRO STATION (built next) ================= -->
+    <section class="scene" id="scene2" aria-label="Chapter 2: Metro Station">
+      <div class="lace" aria-hidden="true"></div>
+      <div class="placeholder">
+        <h2>The Metro Station</h2>
+        <p>Chapter 2 is coming next.</p>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: WALKING TOGETHER (built after) ================= -->
+    <section class="scene" id="scene3" aria-label="Chapter 3: Walking Together">
+      <div class="lace" aria-hidden="true"></div>
+      <div class="placeholder">
+        <h2>Walking Together</h2>
+        <p>Chapter 3 is coming after that.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

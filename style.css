@@ -1,0 +1,265 @@
+/* ===========================================================
+   THEME  - every chapter uses these same colours and fonts.
+   Change a value here and the whole website changes.
+   =========================================================== */
+:root {
+  --blush:   #FBD3DE;   /* soft background pink */
+  --bubble:  #F4A6C4;   /* bubblegum pink */
+  --cream:   #FFF3C4;   /* butter yellow */
+  --rose:    #E0457F;   /* main text + buttons */
+  --berry:   #A8285E;   /* deeper pink for shadows */
+  --white:   #ffffff;
+
+  --display: "Pacifico", "Brush Script MT", cursive;
+  --hand:    "Caveat", "Comic Sans MS", cursive;
+
+  --lace-h:  clamp(62px, 12vh, 108px);   /* height of the lace strip at the bottom */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--blush);
+  color: var(--berry);
+  font-family: var(--hand);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 40%, rgba(255,255,255,.55), transparent 75%),
+    url("bg.jpg") center / cover no-repeat,
+    var(--blush);
+}
+
+#sky { position: fixed; inset: 0; z-index: 0; }
+#game { position: fixed; inset: 0; z-index: 2; }
+
+/* ===========================================================
+   SCENES  - each chapter is one .scene, only one is .active
+   =========================================================== */
+.scene {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: clamp(8px, 2.4vh, 26px);
+  padding: max(env(safe-area-inset-top), 14px) 14px calc(var(--lace-h) + max(env(safe-area-inset-bottom), 10px));
+  text-align: center;
+
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: scale(.98);
+  transition: opacity 1s ease, transform 1s ease, filter 1s ease, visibility 0s linear 1s;
+}
+.scene.active {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+  transition: opacity 1.1s ease .45s, transform 1.1s ease .45s, filter 1.1s ease .45s, visibility 0s;
+}
+.scene.leaving { transform: scale(1.08); filter: blur(6px); }
+
+/* lace ribbon along the bottom of every chapter */
+.lace {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: var(--lace-h);
+  background: url("lace.jpg") left bottom / auto 100% repeat-x;
+  box-shadow: 0 -6px 18px rgba(224,69,127,.18);
+  z-index: 1; pointer-events: none;
+}
+
+/* ===========================================================
+   PAGE 1
+   =========================================================== */
+.top { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1vh, 10px); }
+
+.date {
+  font-family: var(--hand); font-weight: 700;
+  font-size: clamp(1.4rem, 4.2vw, 2.1rem);
+  line-height: 1;
+  color: var(--berry);
+  padding: .22em .9em .3em;
+  background: var(--cream);
+  border: 2.5px dashed var(--bubble);
+  border-radius: 999px;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 3px 0 rgba(224,69,127,.25);
+}
+
+.title {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.3rem, 10vw, 5.6rem);
+  line-height: 1.12;
+  color: var(--rose);
+  -webkit-text-stroke: .16em var(--white);
+  paint-order: stroke fill;
+  text-shadow: 0 .07em 0 var(--bubble), 0 .14em .35em rgba(168,40,94,.28);
+  transform-origin: 50% 80%;
+  animation: titleSway 5s ease-in-out infinite;
+}
+
+/* --- characters + envelope --- */
+.stage {
+  position: relative; z-index: 3;
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: clamp(14px, 4vw, 64px);
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.duo { display: flex; align-items: flex-end; justify-content: center; gap: clamp(0px, 1vw, 12px); }
+
+.char {
+  height: clamp(150px, 33vh, 340px);
+  width: auto; max-width: 36vw; object-fit: contain;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 8px 8px rgba(168,40,94,.28));
+  animation: bob 4.2s ease-in-out infinite;
+  user-select: none; -webkit-user-drag: none;
+}
+.char.her { animation-delay: -2.1s; }
+
+.link { width: clamp(50px, 9vw, 96px); align-self: flex-start; margin-top: clamp(10px, 8vh, 80px); overflow: visible; }
+.heart {
+  fill: var(--rose); stroke: var(--white); stroke-width: 5; stroke-linejoin: round;
+  transform-box: fill-box; transform-origin: 50% 60%;
+  filter: drop-shadow(0 3px 0 var(--berry));
+  animation: beat 1.8s ease-in-out infinite;
+}
+
+/* --- the envelope --- */
+.envelope {
+  --ew: clamp(150px, 20vw, 250px);
+  position: relative;
+  width: var(--ew); height: calc(var(--ew) * .68);
+  margin-bottom: clamp(4px, 2vh, 18px);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  perspective: 700px;
+  transform: rotate(3deg);
+  transition: transform .35s ease;
+  animation: wiggle 4.5s ease-in-out infinite;
+  font-family: var(--hand);
+}
+.envelope:hover { transform: rotate(0deg) scale(1.05); animation-play-state: paused; }
+.envelope:focus-visible { outline: 3px solid var(--rose); outline-offset: 8px; border-radius: 10px; }
+.envelope > * { position: absolute; display: block; }
+
+.env-back {
+  inset: 0; border-radius: 8px;
+  background: linear-gradient(rgba(224,69,127,.22), rgba(224,69,127,.22)), url("gingham.jpg") center / 150px;
+  box-shadow: 0 10px 18px rgba(168,40,94,.3), 0 0 0 2.5px var(--white);
+}
+
+.letter {
+  left: 9%; right: 9%; top: 8%; bottom: 14%;
+  background: var(--cream);
+  border: 2px solid var(--white); border-radius: 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0; padding-top: .35em;
+  color: var(--berry); text-align: center;
+  z-index: 2;
+  transition: transform .7s cubic-bezier(.3,1.4,.5,1) .25s;
+}
+.letter-heart { font-size: clamp(1.4rem, 3vw, 2.2rem); color: var(--rose); line-height: 1; }
+.letter-text  { font-size: clamp(.95rem, 1.8vw, 1.25rem); font-weight: 700; line-height: 1.05; }
+
+.env-front {
+  inset: 0; z-index: 3; border-radius: 8px;
+  background: linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)), url("gingham.jpg") center / 150px;
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -1px 0 rgba(255,255,255,.8));
+}
+
+.label {
+  left: 12%; right: 12%; bottom: 7%;
+  z-index: 4;
+  background: var(--cream);
+  border: 2px dashed var(--bubble); border-radius: 8px;
+  padding: .18em .35em .26em;
+  font-size: clamp(.92rem, 1.7vw, 1.2rem); font-weight: 700; line-height: 1.02;
+  color: var(--berry); text-align: center;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 0 rgba(224,69,127,.25);
+}
+
+.flap-wrap {
+  left: 0; right: 0; top: 0; height: 60%;
+  z-index: 5;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform .6s ease, z-index 0s linear .3s;
+}
+.flap { position: absolute; display: block; left: 0; right: 0; top: 0; bottom: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.flap-out { background: linear-gradient(rgba(224,69,127,.12), rgba(224,69,127,.12)), url("gingham.jpg") center / 150px; }
+.flap-in  { background: url("bloom.jpg") center / 120px; transform: rotateX(180deg); }
+
+.seal {
+  left: 50%; top: 27%; width: 2rem; height: 2rem; margin-left: -1rem;
+  z-index: 6; border-radius: 50%;
+  background: var(--rose); color: var(--white);
+  display: flex !important; align-items: center; justify-content: center;
+  font-size: 1.05rem; line-height: 1;
+  box-shadow: 0 2px 0 var(--berry), 0 0 0 2px var(--white);
+  transition: opacity .25s ease;
+}
+
+/* open state */
+.envelope.open .flap-wrap { transform: rotateX(180deg); z-index: 1; transition: transform .6s ease, z-index 0s linear .3s; }
+.envelope.open .letter { transform: translateY(-62%); }
+.envelope.open .seal { opacity: 0; }
+.envelope.open { animation: none; transform: rotate(0deg); }
+
+/* --- PLAY button --- */
+.play {
+  position: relative; z-index: 3;
+  display: inline-flex; align-items: center; gap: .7em;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(1.25rem, 4vw, 1.7rem);
+  letter-spacing: .12em; padding: 0 2.4rem 0 2.1rem;
+  height: 3.6rem;
+  color: var(--white);
+  background: linear-gradient(180deg, #ff86b4, var(--rose));
+  border: 3px solid var(--white);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--berry), 0 12px 22px rgba(168,40,94,.35);
+  text-shadow: 0 2px 0 rgba(168,40,94,.45);
+  transition: transform .18s ease, box-shadow .18s ease;
+  animation: bounce 2.4s ease-in-out infinite;
+}
+.play svg { width: .7em; height: .85em; fill: currentColor; filter: drop-shadow(0 2px 0 rgba(168,40,94,.45)); }
+.play:hover  { transform: translateY(-3px) scale(1.05); box-shadow: 0 9px 0 var(--berry), 0 16px 26px rgba(168,40,94,.4); animation-play-state: paused; }
+.play:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--berry), 0 6px 12px rgba(168,40,94,.3); }
+.play:focus-visible { outline: 3px solid var(--berry); outline-offset: 5px; }
+
+/* placeholders for the next chapters */
+.placeholder { position: relative; z-index: 3; }
+.placeholder h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 7vw, 3.4rem); color: var(--rose);
+                  -webkit-text-stroke: .14em var(--white); paint-order: stroke fill; text-shadow: 0 .06em 0 var(--bubble); }
+.placeholder p  { margin-top: .5rem; font-size: 1.6rem; font-weight: 700; color: var(--berry); }
+
+/* ===========================================================
+   ANIMATIONS
+   =========================================================== */
+@keyframes bob       { 0%,100% { transform: translateY(0) rotate(-.8deg); } 50% { transform: translateY(-8px) rotate(.8deg); } }
+@keyframes beat      { 0%,100% { transform: scale(1); } 14% { transform: scale(1.16); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 56% { transform: scale(1); } }
+@keyframes titleSway { 0%,100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes wiggle    { 0%,88%,100% { transform: rotate(3deg); } 91% { transform: rotate(-3deg); } 94% { transform: rotate(5deg); } 97% { transform: rotate(0deg); } }
+@keyframes bounce    { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* phones: envelope sits under the two characters */
+@media (max-width: 760px) {
+  .stage { flex-direction: column; align-items: center; gap: clamp(2px, 1vh, 10px); }
+  .char  { height: clamp(120px, 24vh, 230px); }
+  .envelope { --ew: clamp(150px, 46vw, 220px); }
+}
+
+/* very short screens / landscape phones */
+@media (max-height: 520px) {
+  .stage { flex-direction: row; }
+  .char { height: clamp(90px, 30vh, 180px); }
+  .envelope { --ew: clamp(110px, 22vw, 170px); }
+  .title { font-size: clamp(1.6rem, 6vw, 3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+}
