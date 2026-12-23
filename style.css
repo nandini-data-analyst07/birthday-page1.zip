@@ -355,3 +355,23 @@ body {
 .pad { border-radius: 14px; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; padding-bottom: .1em; }
 .jump { width: clamp(4.4rem, 11vh, 5.6rem); height: clamp(4.4rem, 11vh, 5.6rem); border-radius: 50%; font-size: 1.15rem; letter-spacing: .06em; margin-right: 4px; }
 .pad.on, .jump.on { transform: translateY(3px); box-shadow: 0 1px 0 var(--berry), 0 3px 6px rgba(168,40,94,.3); filter: brightness(1.08); }
+
+/* ---- pages 3 and 4 ---- */
+#scene3, #scene4 { justify-content: center; align-items: center; gap: 12px; text-align: center; overflow-y: auto; }
+#scene3 h2, #scene4 h2 { font-family: var(--display); font-weight: 400; color: var(--rose); font-size: clamp(1.6rem, 6vw, 2.6rem); margin: 0; }
+.walk-wrap { position: relative; width: min(100%, 720px, 100vh); }
+#walkCanvas { width: 100%; display: block; image-rendering: pixelated; border: 4px solid var(--white); border-radius: 12px; touch-action: manipulation; }
+#wCard { position: absolute; inset: 8% 8% auto; background: var(--cream); border: 3px dashed var(--bubble); border-radius: 16px; padding: 10px; font-size: 1.3rem; }
+#wCard p { margin: 4px 0; }
+[hidden] { display: none !important; }
+.cute-btn { font: 700 1.4rem var(--hand); color: #fff; background: var(--rose); border: 3px solid #fff; border-radius: 30px; padding: 8px 30px; box-shadow: 0 5px 0 var(--berry); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+#wOk { touch-action: manipulation; }
+#scene4 { background: #2a0f2e; color: #fff; justify-content: safe center; transition: background 1.2s; }
+#scene4.won { background: var(--blush); color: var(--berry); }
+#evil { font-size: 9rem; background: none; border: 0; cursor: pointer; transition: transform .25s; }
+#cake { position: relative; width: 200px; height: 130px; flex: none; border: 0; background: none; cursor: pointer; }
+#cake b { position: absolute; bottom: 0; left: 0; right: 0; height: 80px; border-radius: 14px; background: linear-gradient(#fff 0 30%, var(--bubble) 30%); }
+#cake i { position: absolute; bottom: 80px; width: 8px; height: 30px; background: var(--rose); }
+#cake i::after { content: ""; position: absolute; top: -17px; left: -2px; width: 12px; height: 17px; border-radius: 50%; background: #ffb52e; box-shadow: 0 0 12px #ffd666; }
+#cake.out i::after { display: none; }
+#letter4 { white-space: pre-line; background: #fff; border-radius: 14px; padding: 18px; max-width: 460px; font-size: 1.4rem; margin: 0; }

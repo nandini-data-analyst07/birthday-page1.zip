@@ -104,16 +104,30 @@
 
     <!-- ================= PAGE 3: WALKING TOGETHER (built after) ================= -->
     <section class="scene" id="scene3" aria-label="Chapter 3: Walking Together">
-      <div class="lace" aria-hidden="true"></div>
-      <div class="placeholder">
-        <h2>Walking Together</h2>
-        <p>Chapter 3 is coming after that.</p>
+      <h2>Walking Together</h2>
+      <p id="wHint">Hold WALK to stroll together</p>
+      <div class="walk-wrap">
+        <canvas id="walkCanvas" width="320" height="200" aria-label="Us walking hand in hand"></canvas>
+        <div id="wCard" hidden><h2 id="wName"></h2><p id="wMsg"></p><button class="cute-btn" id="wOk" type="button"></button></div>
       </div>
+      <button class="cute-btn" id="walkBtn" type="button">WALK &#9654;</button>
+    </section>
+
+    <section class="scene" id="scene4" aria-label="Chapter 4: Your birthday">
+      <div id="fight">
+        <h2>Tap the evil flower 5 times</h2>
+        <button id="evil" type="button" aria-label="Fight the evil flower">&#129344;</button>
+      </div>
+      <h2 id="party" hidden>We won! Happy Birthday!</h2>
+      <p id="wish" hidden>Make a wish, then tap the cake</p>
+      <button id="cake" hidden type="button" aria-label="Blow out the candles"><i style="left:55px"></i><i style="left:96px"></i><i style="left:137px"></i><b></b></button>
+      <p id="letter4" hidden></p>
     </section>
 
   </main>
 
   <script src="main.js"></script>
   <script src="metro.js"></script>
+  <script src="walk.js"></script>
 </body>
 </html>
