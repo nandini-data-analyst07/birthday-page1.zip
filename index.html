@@ -70,12 +70,35 @@
       </button>
     </section>
 
-    <!-- ================= PAGE 2: METRO STATION (built next) ================= -->
+    <!-- ================= PAGE 2: METRO STATION ================= -->
     <section class="scene" id="scene2" aria-label="Chapter 2: Metro Station">
-      <div class="lace" aria-hidden="true"></div>
-      <div class="placeholder">
-        <h2>The Metro Station</h2>
-        <p>Chapter 2 is coming next.</p>
+
+      <div class="hud">
+        <h2 class="hud-title">Find Abhay!</h2>
+        <div class="progress" aria-hidden="true"><span class="bar" id="mBar"></span><span class="pin" id="mPin">&hearts;</span></div>
+        <p class="keys">arrow keys or WASD to walk &middot; space to jump</p>
+      </div>
+
+      <div class="game-wrap" id="gameWrap">
+        <canvas id="metroCanvas" aria-label="Top-down view of a metro station platform"></canvas>
+
+        <div class="toast" id="mToast">Hold the arrows to walk. Tap JUMP to hop over low things, and dodge the people!</div>
+
+        <div class="win" id="mWin">
+          <p class="win-big">Found you!</p>
+          <p class="win-sub">&hearts; &hearts; &hearts;</p>
+          <button class="next" id="mNext" type="button">NEXT &rsaquo;</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="dpad">
+          <button class="pad up"    data-k="up"    type="button" aria-label="Up">&#9650;</button>
+          <button class="pad left"  data-k="left"  type="button" aria-label="Left">&#9664;</button>
+          <button class="pad right" data-k="right" type="button" aria-label="Right">&#9654;</button>
+          <button class="pad down"  data-k="down"  type="button" aria-label="Down">&#9660;</button>
+        </div>
+        <button class="jump" data-k="jump" type="button">JUMP</button>
       </div>
     </section>
 
@@ -91,5 +114,6 @@
   </main>
 
   <script src="main.js"></script>
+  <script src="metro.js"></script>
 </body>
 </html>
